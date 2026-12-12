@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratory Work Report #1 - HTML and creating web pages. HTML forms</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <div class="toolbar">
+    <a href="../index.html">&laquo; FitZone site</a>
+    <a href="report-html.html" aria-current="page">HTML report</a> <a href="report-css.html">CSS report</a> <a href="report-js.html">JavaScript report</a>
+    <span class="spacer"></span>
+    <button type="button" id="printBtn">Print / Save as PDF</button>
+  </div>
+
+  <main class="paper">
+    <section class="title-page">
+      <div class="org">
+        <p>Ministry of Science and Higher Education</p>
+        <p>of the Russian Federation</p>
+        <p class="university">Penza State University</p>
+        <p>Faculty of Computer Engineering</p>
+      </div>
+      <div class="main">
+        <p class="report-no">Laboratory Work Report #1</p>
+        <p>For the course &ldquo;Web Programming&rdquo;</p>
+        <p>On the topic &ldquo;HTML and creating web pages. HTML forms&rdquo;</p>
+      </div>
+      <div class="people">
+        <p><strong>Completed by</strong>Badr El Amrani</p>
+        <p><strong>Accepted by</strong>Karamysheva Nadegda</p>
+      </div>
+      <p class="city">Penza 2026</p>
+    </section>
+
+    <h2 class="part">Contents</h2>
+    <ol class="toc">
+    <li><a href="#ex1">Exercise 1: Personal page of a fictional character</a></li>
+    <li><a href="#ex2">Exercise 2: Registration form</a></li>
+    <li><a href="#used">Summary: HTML elements and attributes used</a></li>
+    <li><a href="#refs">References</a></li>
+    </ol>
+
+<h2 class="exercise" id="ex1">Exercise 1: Personal page of a fictional character</h2>
+<h3>Objective</h3>
+<p>Learn the basic principles of creating web pages in HTML.</p>
+<h3>Tasks</h3>
+<p>Create a personal page using HTML capabilities. The page should contain a title and information about yourself or a fictional character (personal information and hobbies). Use a page background, varying font sizes and colors, lists, tables, images and hyperlinks to other pages. Place a photo on the page and make it a hyperlink to a page where the photo opens in full size.</p>
+<p>The personal page is the page of <strong>Coach Youssef Benali</strong>, a fictional character of the FitZone sports club.</p>
+<h3>Process of work</h3>
+<ul>
+  <li>Created the file <code>html/coach.html</code> with the basic structure: <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> (<code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>) and <code>&lt;body&gt;</code>.</li>
+  <li>Wrote the title with <code>&lt;h1&gt;</code> and the headings of the parts with <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code> and <code>&lt;h4&gt;</code>: the different heading levels give the different font sizes.</li>
+  <li>Added the personal information (full name, birth date, age, city, position, experience, e-mail) as a <code>&lt;table&gt;</code> and the text <q>About me</q> with <code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;small&gt;</code>, <code>&lt;sub&gt;</code> and <code>&lt;sup&gt;</code>.</li>
+  <li>Added the hobbies as a bulleted list <code>&lt;ul&gt;</code> (with a nested list), the training principles as a numbered list <code>&lt;ol&gt;</code> and the certificates as a description list <code>&lt;dl&gt;</code>.</li>
+  <li>Added a second table with merged cells (<code>rowspan</code> and <code>colspan</code>) for the weekly timetable.</li>
+  <li>Placed the picture with <code>&lt;img&gt;</code> inside <code>&lt;figure&gt;</code> and made it a link: <code>&lt;a href="photo.html"&gt;&lt;img ...&gt;&lt;/a&gt;</code>. The page <code>html/photo.html</code> shows the same picture in a bigger size.</li>
+  <li>Added hyperlinks: to other pages of the site (<code>index.html</code>, <code>register.html</code>, <code>about.html</code>), inside the page (<code>#hobbies</code>), to an external site (<code>target="_blank"</code>) and to an e-mail (<code>mailto:</code>).</li>
+  <li>The page background, the font colors and the font sizes are set by the classes of the stylesheet <code>css/style.css</code> (<code>page-coach</code>, <code>color-brand</code>, <code>text-xl</code>, ...): see the CSS report.</li>
+</ul>
+<h3>Source Code</h3>
+<p class="file-name">File "html/coach.html" (148 lines)</p>
+<pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;FitZone - Coach Youssef Benali&lt;/title&gt;
+  &lt;link rel="stylesheet" href="../css/style.css"&gt;
+  &lt;script src="../js/main.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body class="page-coach"&gt;
+  &lt;header class="site-header"&gt;
+    &lt;div class="container"&gt;
+      &lt;a class="logo" href="../index.html"&gt;Fit&lt;span&gt;Zone&lt;/span&gt;&lt;/a&gt;
+      &lt;nav class="main-nav" aria-label="Main navigation"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="../index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="coach.html" aria-current="page"&gt;Coach&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="about.html"&gt;About us&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="register.html"&gt;Register&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"&gt;Dark mode&lt;/button&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container section"&gt;
+    &lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;&lt;a href="../index.html"&gt;Home&lt;/a&gt; &amp;raquo; Coach&lt;/nav&gt;
+
+    &lt;h1&gt;Coach Youssef Benali&lt;/h1&gt;
+    &lt;p class="lead text-xl"&gt;Head coach of FitZone: &lt;span class="color-brand"&gt;football&lt;/span&gt;, &lt;span class="color-accent"&gt;fitness&lt;/span&gt; and &lt;em&gt;swimming&lt;/em&gt; instructor.&lt;/p&gt;
+
+    &lt;div class="profile"&gt;
+      &lt;figure&gt;
+        &lt;a href="photo.html" title="Open the photo in full size"&gt;&lt;img src="../images/coach.svg" width="600" height="450" alt="Portrait of Coach Youssef Benali"&gt;&lt;/a&gt;
+        &lt;figcaption&gt;Click the photo to open it in full size.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+      &lt;section&gt;
+        &lt;h2&gt;Personal information&lt;/h2&gt;
+        &lt;div class="table-wrap"&gt;
+          &lt;table class="info-table"&gt;
+            &lt;caption&gt;Fictional character card&lt;/caption&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;Full name&lt;/th&gt;&lt;td&gt;Youssef Karim Benali&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;Born&lt;/th&gt;&lt;td&gt;&lt;time datetime="1988-04-12"&gt;12 April 1988&lt;/time&gt;&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;Age&lt;/th&gt;&lt;td&gt;38 years&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;City&lt;/th&gt;&lt;td&gt;Penza, Russia&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;Position&lt;/th&gt;&lt;td&gt;Head coach&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;Experience&lt;/th&gt;&lt;td&gt;10 years&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row"&gt;E-mail&lt;/th&gt;&lt;td&gt;&lt;a href="mailto:youssef@fitzone.example"&gt;youssef@fitzone.example&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;section id="about"&gt;
+      &lt;h2&gt;About me&lt;/h2&gt;
+      &lt;p&gt;I started playing football at the age of &lt;strong&gt;seven&lt;/strong&gt; and became a coach when I was &lt;strong&gt;twenty-eight&lt;/strong&gt;. Today I help people of all ages to move more, feel better and enjoy sport. Water boils at 100&amp;nbsp;&amp;deg;C and a good warm-up takes about 10&amp;nbsp;minutes; &lt;mark&gt;never skip it&lt;/mark&gt;.&lt;/p&gt;
+      &lt;p&gt;&lt;small&gt;Small print: results depend on regular training. Chemistry joke: H&lt;sub&gt;2&lt;/sub&gt;O is the best sports drink. Math joke: 2&lt;sup&gt;3&lt;/sup&gt; = 8 push-ups before breakfast.&lt;/small&gt;&lt;/p&gt;
+      &lt;blockquote&gt;Sport is not about being better than someone else. It is about being better than you were yesterday.&lt;/blockquote&gt;
+    &lt;/section&gt;
+
+    &lt;div class="grid grid-3"&gt;
+      &lt;section class="card" id="hobbies"&gt;
+        &lt;h3&gt;Hobbies&lt;/h3&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Running in the forest&lt;/li&gt;
+          &lt;li&gt;Playing chess
+            &lt;ul&gt;
+              &lt;li&gt;blitz games&lt;/li&gt;
+              &lt;li&gt;club tournaments&lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/li&gt;
+          &lt;li&gt;Cooking healthy food&lt;/li&gt;
+          &lt;li&gt;Reading about sport science&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/section&gt;
+      &lt;section class="card"&gt;
+        &lt;h3&gt;Training principles&lt;/h3&gt;
+        &lt;ol&gt;
+          &lt;li&gt;Warm up first&lt;/li&gt;
+          &lt;li&gt;Increase the load slowly&lt;/li&gt;
+          &lt;li&gt;Drink water&lt;/li&gt;
+          &lt;li&gt;Sleep at least 7 hours&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/section&gt;
+      &lt;section class="card"&gt;
+        &lt;h3&gt;Certificates&lt;/h3&gt;
+        &lt;dl&gt;
+          &lt;dt&gt;UEFA C Licence&lt;/dt&gt;
+          &lt;dd&gt;Football coaching, 2016&lt;/dd&gt;
+          &lt;dt&gt;Personal trainer&lt;/dt&gt;
+          &lt;dd&gt;Fitness and nutrition, 2018&lt;/dd&gt;
+          &lt;dt&gt;Lifeguard&lt;/dt&gt;
+          &lt;dd&gt;Swimming pool safety, 2019&lt;/dd&gt;
+        &lt;/dl&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;section class="section"&gt;
+      &lt;h2&gt;My weekly timetable&lt;/h2&gt;
+      &lt;div class="table-wrap"&gt;
+        &lt;table class="center"&gt;
+          &lt;caption&gt;Table with merged cells (rowspan and colspan)&lt;/caption&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th rowspan="2"&gt;Time&lt;/th&gt;&lt;th colspan="5"&gt;Weekdays&lt;/th&gt;&lt;th&gt;Weekend&lt;/th&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;th&gt;Mon&lt;/th&gt;&lt;th&gt;Tue&lt;/th&gt;&lt;th&gt;Wed&lt;/th&gt;&lt;th&gt;Thu&lt;/th&gt;&lt;th&gt;Fri&lt;/th&gt;&lt;th&gt;Sat&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;08:00&lt;/td&gt;&lt;td&gt;Fitness&lt;/td&gt;&lt;td&gt;Rest&lt;/td&gt;&lt;td&gt;Fitness&lt;/td&gt;&lt;td&gt;Rest&lt;/td&gt;&lt;td&gt;Fitness&lt;/td&gt;&lt;td rowspan="2"&gt;Football match&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;18:00&lt;/td&gt;&lt;td&gt;Fitness&lt;/td&gt;&lt;td&gt;Swimming&lt;/td&gt;&lt;td&gt;Football&lt;/td&gt;&lt;td&gt;Swimming&lt;/td&gt;&lt;td&gt;Fitness&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section&gt;
+      &lt;h2&gt;Useful links&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="../index.html"&gt;Home page of FitZone&lt;/a&gt; (another page of this site)&lt;/li&gt;
+        &lt;li&gt;&lt;a href="register.html"&gt;Register for a training session&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#hobbies"&gt;Jump to my hobbies&lt;/a&gt; (link inside this page)&lt;/li&gt;
+        &lt;li&gt;&lt;a href="https://developer.mozilla.org/" target="_blank" rel="noopener"&gt;MDN Web Docs&lt;/a&gt; (external site)&lt;/li&gt;
+        &lt;li&gt;&lt;a href="mailto:youssef@fitzone.example"&gt;Write me an e-mail&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;hr&gt;
+      &lt;p class="text-sm"&gt;Last updated: &lt;time datetime="2026-11-30"&gt;30 November 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="site-footer"&gt;
+    &lt;div class="container footer-grid"&gt;
+      &lt;div&gt;
+        &lt;p class="footer-title"&gt;FitZone Sports Club&lt;/p&gt;
+        &lt;p&gt;&amp;copy; 2026 FitZone &amp;middot; Web programming laboratory work, Penza State University&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p class="footer-title"&gt;Laboratory reports&lt;/p&gt;
+        &lt;ul class="report-links"&gt;
+          &lt;li&gt;&lt;a href="report-html.html"&gt;HTML report&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="report-css.html"&gt;CSS report&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="report-js.html"&gt;JavaScript report&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p class="file-name">File "html/photo.html" (50 lines)</p>
+<pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;FitZone - Photo of the coach&lt;/title&gt;
+  &lt;link rel="stylesheet" href="../css/style.css"&gt;
+  &lt;script src="../js/main.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="site-header"&gt;
+    &lt;div class="container"&gt;
+      &lt;a class="logo" href="../index.html"&gt;Fit&lt;span&gt;Zone&lt;/span&gt;&lt;/a&gt;
+      &lt;nav class="main-nav" aria-label="Main navigation"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="../index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="coach.html" aria-current="page"&gt;Coach&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="about.html"&gt;About us&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="register.html"&gt;Register&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"&gt;Dark mode&lt;/button&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container section photo-full"&gt;
+    &lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;&lt;a href="../index.html"&gt;Home&lt;/a&gt; &amp;raquo; &lt;a href="coach.html"&gt;Coach&lt;/a&gt; &amp;raquo; Photo&lt;/nav&gt;
+    &lt;h1&gt;Coach Youssef Benali&lt;/h1&gt;
+    &lt;img src="../images/coach.svg" width="900" height="675" alt="Full size portrait of Coach Youssef Benali"&gt;
+    &lt;p&gt;&lt;a class="btn" href="coach.html"&gt;&amp;laquo; Back to the personal page&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="site-footer"&gt;
+    &lt;div class="container footer-grid"&gt;
+      &lt;div&gt;
+        &lt;p class="footer-title"&gt;FitZone Sports Club&lt;/p&gt;
+        &lt;p&gt;&amp;copy; 2026 FitZone &amp;middot; Web programming laboratory work, Penza State University&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p class="footer-title"&gt;Laboratory reports&lt;/p&gt;
+        &lt;ul class="report-links"&gt;
+          &lt;li&gt;&lt;a href="report-html.html"&gt;HTML report&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="report-css.html"&gt;CSS report&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="report-js.html"&gt;JavaScript report&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<h3>Program Execution Results</h3>
+<p>Open the pages: <a href="coach.html" target="_blank">html/coach.html</a>, <a href="photo.html" target="_blank">html/photo.html</a>.</p>
+<figure><a href="../images/screens/html-coach-1.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/html-coach-1.jpg" alt="Personal page coach.html, part 1"></a><figcaption>Figure 1 &ndash; Personal page coach.html, part 1</figcaption></figure>
+<figure><a href="../images/screens/html-coach-2.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/html-coach-2.jpg" alt="Personal page coach.html, part 2"></a><figcaption>Figure 2 &ndash; Personal page coach.html, part 2</figcaption></figure>
+<figure><a href="../images/screens/html-photo.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/html-photo.jpg" alt="The photo opened in full size (photo.html)"></a><figcaption>Figure 3 &ndash; The photo opened in full size (photo.html)</figcaption></figure>
+<h3>Conclusion</h3>
+<p>The personal page uses headings, paragraphs, text formatting tags, three kinds of lists, two tables with merged cells, a picture-link that opens the full size photo and four kinds of hyperlinks. All requirements of the exercise are done.</p>
+<h2 class="exercise" id="ex2">Exercise 2: Registration form</h2>
+<h3>Objective</h3>
+<p>Study the basic elements of the form of web pages in HTML.</p>
+<h3>Tasks</h3>
+<p>Create a form. Use different types of form fields. Required fields must be in bold. Align the fields and the headings. The form must have two buttons: submit/register (it opens a new page that says that the data has been submitted) and clear (it clears the form data). Add styles to the form elements; use classes, IDs and nested selectors.</p>
+<h3>Process of work</h3>
+<ul>
+  <li>Created <code>html/register.html</code> with the element <code>&lt;form id="registerForm" action="thanks.html" method="get"&gt;</code>: when the form is sent, the browser opens <code>thanks.html</code>.</li>
+  <li>Grouped the fields with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> (Personal data, Training).</li>
+  <li>Used many types of fields: <code>text</code>, <code>email</code>, <code>tel</code>, <code>date</code>, <code>select</code>, <code>radio</code>, <code>range</code>, <code>checkbox</code> and <code>textarea</code>. Every field has a <code>&lt;label for="..."&gt;</code> connected with its <code>id</code>.</li>
+  <li>Marked the required fields with the attribute <code>required</code> and with the class <code>required</code> on the row: the stylesheet makes the label bold and adds a red star. The browser also checks <code>email</code>, <code>minlength</code> and <code>pattern</code>.</li>
+  <li>Added the buttons: <code>&lt;button type="submit"&gt;Register&lt;/button&gt;</code> and <code>&lt;button type="reset"&gt;Clear&lt;/button&gt;</code>.</li>
+  <li>Created <code>html/thanks.html</code>, the page with the message that the data has been submitted. A small part of <code>js/main.js</code> reads the name from the address and writes it in the message.</li>
+  <li>The alignment and the styles of the form (classes, IDs, nested selectors) are in the CSS report, Exercise 2.</li>
+</ul>
+<h3>Source Code</h3>
+<p class="file-name">File "html/register.html" (123 lines)</p>
+<pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;FitZone - Registration&lt;/title&gt;
+  &lt;link rel="stylesheet" href="../css/style.css"&gt;
+  &lt;script src="../js/main.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="site-header"&gt;
+    &lt;div class="container"&gt;
+      &lt;a class="logo" href="../index.html"&gt;Fit&lt;span&gt;Zone&lt;/span&gt;&lt;/a&gt;
+      &lt;nav class="main-nav" aria-label="Main navigation"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="../index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="coach.html"&gt;Coach&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="about.html"&gt;About us&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="register.html" aria-current="page"&gt;Register&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"&gt;Dark mode&lt;/button&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container section"&gt;
+    &lt;nav class="breadcrumb" aria-label="Breadcrumb"&gt;&lt;a href="../index.html"&gt;Home&lt;/a&gt; &amp;raquo; Register&lt;/nav&gt;
+    &lt;h1&gt;Join FitZone&lt;/h1&gt;
+    &lt;p class="lead"&gt;Fill in the form to book your free trial session. Fields marked with &lt;span class="color-danger"&gt;*&lt;/span&gt; are required and written in bold.&lt;/p&gt;
+
+    &lt;form id="registerForm" action="thanks.html" method="get"&gt;
+      &lt;fieldset&gt;
+        &lt;legend&gt;Personal data&lt;/legend&gt;
+        &lt;div class="form-row required"&gt;
+          &lt;label for="fullName"&gt;Full name&lt;/label&gt;
+          &lt;input type="text" id="fullName" name="fullName" placeholder="Name Surname" minlength="3" required&gt;
+        &lt;/div&gt;
+        &lt;div class="form-row required"&gt;
+          &lt;label for="email"&gt;E-mail&lt;/label&gt;
+          &lt;input type="email" id="email" name="email" placeholder="name@example.com" required&gt;
+        &lt;/div&gt;
+        &lt;div class="form-row"&gt;
+          &lt;label for="phone"&gt;Phone&lt;/label&gt;
+          &lt;input type="tel" id="phone" name="phone" placeholder="+7 900 123 45 67" pattern="[0-9+ \(\)\-]{7,20}"&gt;
+          &lt;p class="hint"&gt;Optional. Digits, spaces, + and brackets only.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="form-row"&gt;
+          &lt;label for="birthDate"&gt;Birth date&lt;/label&gt;
+          &lt;input type="date" id="birthDate" name="birthDate"&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+
+      &lt;fieldset&gt;
+        &lt;legend&gt;Training&lt;/legend&gt;
+        &lt;div class="form-row required"&gt;
+          &lt;label for="sport"&gt;Sport&lt;/label&gt;
+          &lt;select id="sport" name="sport" required&gt;
+            &lt;option value=""&gt;Choose a sport...&lt;/option&gt;
+            &lt;option&gt;Football&lt;/option&gt;
+            &lt;option&gt;Fitness&lt;/option&gt;
+            &lt;option&gt;Swimming&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class="form-row required"&gt;
+          &lt;span class="label" id="levelLabel"&gt;Level&lt;/span&gt;
+          &lt;div class="choice-group" role="radiogroup" aria-labelledby="levelLabel"&gt;
+            &lt;label&gt;&lt;input type="radio" name="level" value="Beginner" required&gt; Beginner&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="level" value="Intermediate"&gt; Intermediate&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="level" value="Advanced"&gt; Advanced&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="form-row"&gt;
+          &lt;label for="days"&gt;Days per week&lt;/label&gt;
+          &lt;div class="range-box"&gt;
+            &lt;input type="range" id="days" name="days" min="1" max="7" value="3"&gt;
+            &lt;output id="daysLabel" for="days"&gt;3 days / week&lt;/output&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="form-row"&gt;
+          &lt;span class="label"&gt;Goals&lt;/span&gt;
+          &lt;div class="choice-group"&gt;
+            &lt;label&gt;&lt;input type="checkbox" name="goal" value="Lose weight"&gt; Lose weight&lt;/label&gt;
+            &lt;label&gt;&lt;input type="checkbox" name="goal" value="Build muscle"&gt; Build muscle&lt;/label&gt;
+            &lt;label&gt;&lt;input type="checkbox" name="goal" value="Endurance"&gt; Endurance&lt;/label&gt;
+            &lt;label&gt;&lt;input type="checkbox" name="goal" value="Have fun"&gt; Have fun&lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="form-row"&gt;
+          &lt;label for="message"&gt;Message&lt;/label&gt;
+          &lt;textarea id="message" name="message" rows="4" placeholder="Tell us about injuries, wishes or questions"&gt;&lt;/textarea&gt;
+        &lt;/div&gt;
+      &lt;/fieldset&gt;
+
+      &lt;div class="form-row required"&gt;
+        &lt;span class="label"&gt;Club rules&lt;/span&gt;
+        &lt;label&gt;&lt;input type="checkbox" name="agree" value="yes" required&gt; I accept the rules of the club&lt;/label&gt;
+      &lt;/div&gt;
+
+      &lt;div class="form-actions"&gt;
+        &lt;button type="submit" class="btn"&gt;Register&lt;/button&gt;
+        &lt;button type="reset" class="btn btn-secondary"&gt;Clear&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="site-footer"&gt;
+    &lt;div class="container footer-grid"&gt;
+      &lt;div&gt;
+        &lt;p class="footer-title"&gt;FitZone Sports Club&lt;/p&gt;
+        &lt;p&gt;&amp;copy; 2026 FitZone &amp;middot; Web programming laboratory work, Penza State University&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p class="footer-title"&gt;Laboratory reports&lt;/p&gt;
+        &lt;ul class="report-links"&gt;
+          &lt;li&gt;&lt;a href="report-html.html"&gt;HTML report&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="report-css.html"&gt;CSS report&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="report-js.html"&gt;JavaScript report&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p class="file-name">File "html/thanks.html" (53 lines)</p>
+<pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;FitZone - Data submitted&lt;/title&gt;
+  &lt;link rel="stylesheet" href="../css/style.css"&gt;
+  &lt;script src="../js/main.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="site-header"&gt;
+    &lt;div class="container"&gt;
+      &lt;a class="logo" href="../index.html"&gt;Fit&lt;span&gt;Zone&lt;/span&gt;&lt;/a&gt;
+      &lt;nav class="main-nav" aria-label="Main navigation"&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href="../index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="coach.html"&gt;Coach&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="about.html"&gt;About us&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="register.html" aria-current="page"&gt;Register&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"&gt;Dark mode&lt;/button&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container section"&gt;
+    &lt;section class="card thanks-card"&gt;
+      &lt;p class="check" aria-hidden="true"&gt;&amp;#10003;&lt;/p&gt;
+      &lt;h1&gt;Thank you, &lt;span id="memberName"&gt;friend&lt;/span&gt;!&lt;/h1&gt;
+      &lt;p class="lead"&gt;Your data has been submitted successfully. We will contact you soon to confirm your free trial session.&lt;/p&gt;
+      &lt;ul id="summary" hidden&gt;&lt;/ul&gt;
+      &lt;p&gt;&lt;a class="btn" href="../index.html"&gt;Back to the home page&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="site-footer"&gt;
+    &lt;div class="container footer-grid"&gt;
+      &lt;div&gt;
+        &lt;p class="footer-title"&gt;FitZone Sports Club&lt;/p&gt;
+        &lt;p&gt;&amp;copy; 2026 FitZone &amp;middot; Web programming laboratory work, Penza State University&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p class="footer-title"&gt;Laboratory reports&lt;/p&gt;
+        &lt;ul class="report-links"&gt;
+          &lt;li&gt;&lt;a href="report-html.html"&gt;HTML report&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="report-css.html"&gt;CSS report&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href="report-js.html"&gt;JavaScript report&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<h3>Program Execution Results</h3>
+<p>Open the pages: <a href="register.html" target="_blank">html/register.html</a>, <a href="thanks.html" target="_blank">html/thanks.html</a>.</p>
+<figure><a href="../images/screens/html-register-empty.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/html-register-empty.jpg" alt="Empty registration form (register.html)"></a><figcaption>Figure 4 &ndash; Empty registration form (register.html)</figcaption></figure>
+<figure><a href="../images/screens/html-register-filled.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/html-register-filled.jpg" alt="Registration form filled in by the user"></a><figcaption>Figure 5 &ndash; Registration form filled in by the user</figcaption></figure>
+<figure><a href="../images/screens/html-thanks.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/html-thanks.jpg" alt="Page thanks.html that opens after the Register button"></a><figcaption>Figure 6 &ndash; Page thanks.html that opens after the Register button</figcaption></figure>
+<h3>Conclusion</h3>
+<p>The form contains nine types of fields, validation done by the browser, a Register button that opens the &ldquo;data submitted&rdquo; page and a Clear button that resets the form.</p>
+<h2 class="exercise" id="used">Summary: HTML elements and attributes used</h2>
+<p>The tables below were made by counting the real tags of the four pages of the HTML laboratory work.</p>
+<table class="report-table"><caption>HTML tags used in html/coach.html, html/photo.html, html/register.html, html/thanks.html</caption><tr><th>Tag</th><th>Purpose</th><th>Times</th><th>Used in</th></tr>
+<tr><td><code>&lt;a&gt;</code></td><td>Hyperlink to another page, to a place on the page, to a web site or to an e-mail.</td><td>45</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;blockquote&gt;</code></td><td>Quotation.</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;body&gt;</code></td><td>Visible content of the page.</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;button&gt;</code></td><td>Button: submit (Register) or reset (Clear).</td><td>6</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;caption&gt;</code></td><td>Title of a table.</td><td>2</td><td>coach.html</td></tr>
+<tr><td><code>&lt;dd&gt;</code></td><td>Description in a description list.</td><td>3</td><td>coach.html</td></tr>
+<tr><td><code>&lt;div&gt;</code></td><td>Generic block used for layout and grouping.</td><td>34</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;dl&gt;</code></td><td>Description list (term and description).</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;dt&gt;</code></td><td>Term in a description list.</td><td>3</td><td>coach.html</td></tr>
+<tr><td><code>&lt;em&gt;</code></td><td>Emphasised text (italic).</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;fieldset&gt;</code></td><td>Group of form fields.</td><td>2</td><td>register.html</td></tr>
+<tr><td><code>&lt;figcaption&gt;</code></td><td>Caption of a figure.</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;figure&gt;</code></td><td>Picture together with its caption.</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;footer&gt;</code></td><td>Bottom part of the page with the report links.</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;form&gt;</code></td><td>Form; action is the page that receives the data, method is get.</td><td>1</td><td>register.html</td></tr>
+<tr><td><code>&lt;h1&gt;</code></td><td>Heading of the first (biggest) level.</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;h2&gt;</code></td><td>Heading of the second level.</td><td>4</td><td>coach.html</td></tr>
+<tr><td><code>&lt;h3&gt;</code></td><td>Heading of the third level.</td><td>3</td><td>coach.html</td></tr>
+<tr><td><code>&lt;head&gt;</code></td><td>Container for the information about the page (not shown).</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;header&gt;</code></td><td>Top part of the page with the logo and the menu.</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;hr&gt;</code></td><td>Horizontal line between parts of the text.</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;html&gt;</code></td><td>Root element of the document; lang="en" sets the language.</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;img&gt;</code></td><td>Picture.</td><td>2</td><td>coach.html, photo.html</td></tr>
+<tr><td><code>&lt;input&gt;</code></td><td>Form field: text, email, tel, date, radio, checkbox, range.</td><td>13</td><td>register.html</td></tr>
+<tr><td><code>&lt;label&gt;</code></td><td>Text label connected to a field (for / id).</td><td>15</td><td>register.html</td></tr>
+<tr><td><code>&lt;legend&gt;</code></td><td>Title of a group of fields.</td><td>2</td><td>register.html</td></tr>
+<tr><td><code>&lt;li&gt;</code></td><td>Item of a list.</td><td>47</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;link&gt;</code></td><td>Connects the external stylesheet.</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;main&gt;</code></td><td>Main content of the page.</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;mark&gt;</code></td><td>Highlighted text.</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;meta&gt;</code></td><td>Page information: character encoding and viewport for phones.</td><td>8</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;nav&gt;</code></td><td>Navigation block (menu and breadcrumbs).</td><td>7</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;ol&gt;</code></td><td>Ordered (numbered) list.</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;option&gt;</code></td><td>Item of a drop-down list.</td><td>4</td><td>register.html</td></tr>
+<tr><td><code>&lt;output&gt;</code></td><td>Result shown by the page (current value of the range).</td><td>1</td><td>register.html</td></tr>
+<tr><td><code>&lt;p&gt;</code></td><td>Paragraph of text.</td><td>22</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;script&gt;</code></td><td>Connects a JavaScript file.</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;section&gt;</code></td><td>Thematic part of the page.</td><td>8</td><td>coach.html, thanks.html</td></tr>
+<tr><td><code>&lt;select&gt;</code></td><td>Drop-down list.</td><td>1</td><td>register.html</td></tr>
+<tr><td><code>&lt;small&gt;</code></td><td>Small print.</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;span&gt;</code></td><td>Generic inline element for styling a part of a text.</td><td>11</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;strong&gt;</code></td><td>Important text (bold).</td><td>2</td><td>coach.html</td></tr>
+<tr><td><code>&lt;sub&gt;</code></td><td>Subscript (H2O).</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;sup&gt;</code></td><td>Superscript (2 to the power 3).</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;table&gt;</code></td><td>Table.</td><td>2</td><td>coach.html</td></tr>
+<tr><td><code>&lt;tbody&gt;</code></td><td>Body rows of a table.</td><td>2</td><td>coach.html</td></tr>
+<tr><td><code>&lt;td&gt;</code></td><td>Table data cell.</td><td>20</td><td>coach.html</td></tr>
+<tr><td><code>&lt;textarea&gt;</code></td><td>Multi-line text field.</td><td>1</td><td>register.html</td></tr>
+<tr><td><code>&lt;th&gt;</code></td><td>Table header cell (rowspan and colspan merge cells).</td><td>16</td><td>coach.html</td></tr>
+<tr><td><code>&lt;thead&gt;</code></td><td>Header rows of a table.</td><td>1</td><td>coach.html</td></tr>
+<tr><td><code>&lt;time&gt;</code></td><td>Date or time that a computer can read (datetime attribute).</td><td>2</td><td>coach.html</td></tr>
+<tr><td><code>&lt;title&gt;</code></td><td>Title of the page, shown in the browser tab.</td><td>4</td><td>coach.html, photo.html, register.html, thanks.html</td></tr>
+<tr><td><code>&lt;tr&gt;</code></td><td>Table row.</td><td>11</td><td>coach.html</td></tr>
+<tr><td><code>&lt;ul&gt;</code></td><td>Unordered (bulleted) list.</td><td>12</td><td>coach.html, photo.html, register.html, thanks.html</td></tr></table>
+<table class="report-table"><caption>Attributes used</caption><tr><th>Attribute</th><th>Purpose</th><th>Times</th></tr>
+<tr><td><code>action</code></td><td>page that receives the form data</td><td>1</td></tr>
+<tr><td><code>alt</code></td><td>text instead of a picture</td><td>2</td></tr>
+<tr><td><code>aria-current</code></td><td>current page in the menu</td><td>4</td></tr>
+<tr><td><code>aria-hidden</code></td><td>hide a decoration from screen readers</td><td>1</td></tr>
+<tr><td><code>aria-label</code></td><td>accessible name</td><td>7</td></tr>
+<tr><td><code>aria-labelledby</code></td><td>accessible name from another element</td><td>1</td></tr>
+<tr><td><code>aria-pressed</code></td><td>state of a toggle button</td><td>4</td></tr>
+<tr><td><code>charset</code></td><td>character encoding (UTF-8)</td><td>4</td></tr>
+<tr><td><code>class</code></td><td>class for CSS rules</td><td>89</td></tr>
+<tr><td><code>colspan</code></td><td>merge cells horizontally</td><td>1</td></tr>
+<tr><td><code>content</code></td><td>value of a meta tag</td><td>4</td></tr>
+<tr><td><code>data-*</code></td><td>custom data attribute (data-theme-toggle)</td><td>4</td></tr>
+<tr><td><code>datetime</code></td><td>machine readable date</td><td>2</td></tr>
+<tr><td><code>for</code></td><td>connects a label with a field</td><td>8</td></tr>
+<tr><td><code>height</code></td><td>height of a picture</td><td>2</td></tr>
+<tr><td><code>hidden</code></td><td>element is hidden</td><td>1</td></tr>
+<tr><td><code>href</code></td><td>address of a link</td><td>49</td></tr>
+<tr><td><code>id</code></td><td>unique identifier</td><td>14</td></tr>
+<tr><td><code>lang</code></td><td>language of the page</td><td>4</td></tr>
+<tr><td><code>max</code></td><td>maximum value</td><td>1</td></tr>
+<tr><td><code>method</code></td><td>how the form is sent (get)</td><td>1</td></tr>
+<tr><td><code>min</code></td><td>minimum value</td><td>1</td></tr>
+<tr><td><code>minlength</code></td><td>minimum number of characters</td><td>1</td></tr>
+<tr><td><code>name</code></td><td>name of a field / meta tag</td><td>19</td></tr>
+<tr><td><code>pattern</code></td><td>regular expression for validation</td><td>1</td></tr>
+<tr><td><code>placeholder</code></td><td>hint inside an empty field</td><td>4</td></tr>
+<tr><td><code>rel</code></td><td>relation of a link (stylesheet, noopener)</td><td>5</td></tr>
+<tr><td><code>required</code></td><td>field must be filled</td><td>5</td></tr>
+<tr><td><code>role</code></td><td>accessibility role</td><td>1</td></tr>
+<tr><td><code>rows</code></td><td>height of a textarea</td><td>1</td></tr>
+<tr><td><code>rowspan</code></td><td>merge cells vertically</td><td>2</td></tr>
+<tr><td><code>scope</code></td><td>header cell of a row</td><td>7</td></tr>
+<tr><td><code>src</code></td><td>address of a picture or script</td><td>6</td></tr>
+<tr><td><code>target</code></td><td>where to open a link (_blank = new tab)</td><td>1</td></tr>
+<tr><td><code>title</code></td><td>tooltip</td><td>1</td></tr>
+<tr><td><code>type</code></td><td>type of a field or button</td><td>19</td></tr>
+<tr><td><code>value</code></td><td>value of a field</td><td>10</td></tr>
+<tr><td><code>width</code></td><td>width of a picture</td><td>2</td></tr></table>
+<p class="note">Inline <code>style</code> attributes in these pages: <strong>0</strong>. All styles are in the stylesheet, as the CSS lab requires.</p>
+<h2 class="exercise" id="refs">References</h2>
+<ul>
+  <li><a href="https://developer.mozilla.org/" target="_blank">https://developer.mozilla.org/</a> &ndash; MDN Web Docs</li>
+  <li><a href="https://learn.javascript.ru" target="_blank">https://learn.javascript.ru</a></li>
+</ul>
+
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>

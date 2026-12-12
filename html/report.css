@@ -1,0 +1,128 @@
+/* =====================================================================
+   FitZone - stylesheet of the laboratory report pages (paper look)
+   ===================================================================== */
+
+:root { color-scheme: light; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #e5e9ee;
+  color: #111111;
+  font: 12pt/1.5 "Times New Roman", Times, serif;
+}
+
+a { color: #0b4f9c; }
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.2rem;
+  padding: 0.6rem 1rem;
+  background: #0b1220;
+  color: #ffffff;
+  font: 0.95rem system-ui, Arial, sans-serif;
+}
+.toolbar a { color: #ffffff; text-decoration: none; padding: 0.15rem 0; border-bottom: 2px solid transparent; }
+.toolbar a:hover, .toolbar a[aria-current="page"] { border-bottom-color: #f59e0b; }
+.toolbar .spacer { flex: 1; }
+.toolbar button {
+  padding: 0.35rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #1b1303;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.paper {
+  width: min(210mm, calc(100% - 1rem));
+  margin: 1rem auto;
+  padding: 20mm 20mm 24mm;
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+}
+
+/* ----- title page ----- */
+.title-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 245mm;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px dashed #b8c0c8;
+  text-align: center;
+}
+.title-page p { text-align: center; }
+.title-page .people p { text-align: left; }
+code { font: 0.9em Consolas, "Courier New", monospace; }
+.title-page .org { margin-bottom: 2.5rem; }
+.title-page .org p { margin: 0; }
+.title-page .university { margin: 1.2rem 0 0.2rem; font-size: 15pt; font-weight: 700; }
+.title-page .main { margin: auto 0; }
+.title-page .main .report-no { font-size: 20pt; font-weight: 700; margin-bottom: 1.5rem; }
+.title-page .main p { margin: 0.4rem 0; font-size: 14pt; }
+.title-page .people { align-self: flex-end; width: 55%; margin: 2rem 0; text-align: left; }
+.title-page .people p { margin: 0 0 1.2rem; }
+.title-page .people strong { display: block; }
+.title-page .city { margin: 0; font-size: 14pt; }
+
+/* ----- contents and headings ----- */
+h2.exercise { margin: 2rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid #111111; font-size: 17pt; }
+h2.part { margin: 0 0 0.8rem; font-size: 17pt; }
+h3 { margin: 1.4rem 0 0.4rem; font-size: 13.5pt; }
+h4 { margin: 1rem 0 0.3rem; font-size: 12pt; }
+p { margin: 0 0 0.7rem; text-align: justify; }
+ul, ol { margin: 0 0 0.8rem; padding-left: 1.5rem; }
+li { margin-bottom: 0.25rem; }
+.toc { padding-left: 1.2rem; }
+.toc a { text-decoration: none; }
+
+/* ----- code ----- */
+.file-name { margin: 0.8rem 0 0.2rem; font-weight: 700; }
+pre.code {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  overflow-x: auto;
+  background: #f6f8fa;
+  border: 1px solid #c9d1d9;
+  border-radius: 4px;
+  font: 9.5pt/1.4 Consolas, "Courier New", monospace;
+  tab-size: 2;
+  white-space: pre;
+}
+
+/* ----- figures and tables ----- */
+figure { margin: 1rem 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; height: auto; border: 1px solid #9aa4af; }
+figcaption { margin-top: 0.35rem; font-size: 11pt; }
+
+table.report-table { width: 100%; margin: 0.5rem 0 1.2rem; border-collapse: collapse; font-size: 10.5pt; }
+table.report-table caption { margin-bottom: 0.3rem; text-align: left; font-weight: 700; }
+table.report-table th,
+table.report-table td { padding: 0.25rem 0.5rem; border: 1px solid #444444; text-align: left; vertical-align: top; }
+table.report-table th { background: #eef1f4; }
+table.report-table code { font: 9.5pt Consolas, "Courier New", monospace; }
+
+.note { padding: 0.5rem 0.8rem; border-left: 4px solid #f59e0b; background: #fff8e8; font-size: 11pt; }
+
+/* ----- print ----- */
+@page { size: A4; margin: 18mm 16mm; }
+
+@media print {
+  body { background: #ffffff; }
+  .toolbar { display: none; }
+  .paper { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .title-page { min-height: 255mm; margin-bottom: 0; padding-bottom: 0; border-bottom: 0; page-break-after: always; }
+  h2.exercise, h2.part { page-break-before: always; }
+  pre.code { white-space: pre-wrap; word-break: break-word; }
+  figure img { max-height: 235mm; width: auto; }
+  a { color: inherit; text-decoration: none; }
+}

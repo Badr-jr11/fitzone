@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitZone - Registration</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="../index.html">Fit<span>Zone</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="coach.html">Coach</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="register.html" aria-current="page">Register</a></li>
+          <li><button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">Dark mode</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> &raquo; Register</nav>
+    <h1>Join FitZone</h1>
+    <p class="lead">Fill in the form to book your free trial session. Fields marked with <span class="color-danger">*</span> are required and written in bold.</p>
+
+    <form id="registerForm" action="thanks.html" method="get">
+      <fieldset>
+        <legend>Personal data</legend>
+        <div class="form-row required">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Name Surname" minlength="3" required>
+        </div>
+        <div class="form-row required">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com" required>
+        </div>
+        <div class="form-row">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="+7 900 123 45 67" pattern="[0-9+ \(\)\-]{7,20}">
+          <p class="hint">Optional. Digits, spaces, + and brackets only.</p>
+        </div>
+        <div class="form-row">
+          <label for="birthDate">Birth date</label>
+          <input type="date" id="birthDate" name="birthDate">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Training</legend>
+        <div class="form-row required">
+          <label for="sport">Sport</label>
+          <select id="sport" name="sport" required>
+            <option value="">Choose a sport...</option>
+            <option>Football</option>
+            <option>Fitness</option>
+            <option>Swimming</option>
+          </select>
+        </div>
+        <div class="form-row required">
+          <span class="label" id="levelLabel">Level</span>
+          <div class="choice-group" role="radiogroup" aria-labelledby="levelLabel">
+            <label><input type="radio" name="level" value="Beginner" required> Beginner</label>
+            <label><input type="radio" name="level" value="Intermediate"> Intermediate</label>
+            <label><input type="radio" name="level" value="Advanced"> Advanced</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="days">Days per week</label>
+          <div class="range-box">
+            <input type="range" id="days" name="days" min="1" max="7" value="3">
+            <output id="daysLabel" for="days">3 days / week</output>
+          </div>
+        </div>
+        <div class="form-row">
+          <span class="label">Goals</span>
+          <div class="choice-group">
+            <label><input type="checkbox" name="goal" value="Lose weight"> Lose weight</label>
+            <label><input type="checkbox" name="goal" value="Build muscle"> Build muscle</label>
+            <label><input type="checkbox" name="goal" value="Endurance"> Endurance</label>
+            <label><input type="checkbox" name="goal" value="Have fun"> Have fun</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us about injuries, wishes or questions"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="form-row required">
+        <span class="label">Club rules</span>
+        <label><input type="checkbox" name="agree" value="yes" required> I accept the rules of the club</label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Register</button>
+        <button type="reset" class="btn btn-secondary">Clear</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">FitZone Sports Club</p>
+        <p>&copy; 2026 FitZone &middot; Web programming laboratory work, Penza State University</p>
+      </div>
+      <div>
+        <p class="footer-title">Laboratory reports</p>
+        <ul class="report-links">
+          <li><a href="report-html.html">HTML report</a></li>
+          <li><a href="report-css.html">CSS report</a></li>
+          <li><a href="report-js.html">JavaScript report</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

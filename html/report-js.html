@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratory Work Report #3 - JavaScript: events, DOM and browser storage on the FitZone site</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <div class="toolbar">
+    <a href="../index.html">&laquo; FitZone site</a>
+    <a href="report-html.html">HTML report</a> <a href="report-css.html">CSS report</a> <a href="report-js.html" aria-current="page">JavaScript report</a>
+    <span class="spacer"></span>
+    <button type="button" id="printBtn">Print / Save as PDF</button>
+  </div>
+
+  <main class="paper">
+    <section class="title-page">
+      <div class="org">
+        <p>Ministry of Science and Higher Education</p>
+        <p>of the Russian Federation</p>
+        <p class="university">Penza State University</p>
+        <p>Faculty of Computer Engineering</p>
+      </div>
+      <div class="main">
+        <p class="report-no">Laboratory Work Report #3</p>
+        <p>For the course &ldquo;Web Programming&rdquo;</p>
+        <p>On the topic &ldquo;JavaScript: events, DOM and browser storage on the FitZone site&rdquo;</p>
+      </div>
+      <div class="people">
+        <p><strong>Completed by</strong>Badr El Amrani</p>
+        <p><strong>Accepted by</strong>Karamysheva Nadegda</p>
+      </div>
+      <p class="city">Penza 2026</p>
+    </section>
+
+    <h2 class="part">Contents</h2>
+    <ol class="toc">
+    <li><a href="#file">The JavaScript file of the site</a></li>
+    <li><a href="#ex1">Exercise 1: Light and dark theme saved in localStorage</a></li>
+    <li><a href="#ex2">Exercise 2: Live label of the range field in the registration form</a></li>
+    <li><a href="#ex3">Exercise 3: Thank-you page that reads the form data from the address</a></li>
+    <li><a href="#ex4">Exercise 4: Print button of the report pages</a></li>
+    <li><a href="#used">Summary: JavaScript features used</a></li>
+    <li><a href="#refs">References</a></li>
+    </ol>
+
+<h2 class="exercise" id="file">The JavaScript file of the site</h2>
+<p>All the JavaScript of the site is in one external file, <code>js/main.js</code> (98 lines). It is connected in the <code>&lt;head&gt;</code> of every page:</p>
+<ul>
+  <li><code>&lt;script src="js/main.js"&gt;&lt;/script&gt;</code> &ndash; in <code>index.html</code>;</li>
+  <li><code>&lt;script src="../js/main.js"&gt;&lt;/script&gt;</code> &ndash; in the pages of the <code>html/</code> folder.</li>
+</ul>
+<p>The file has four independent blocks. Every block waits for the event <code>DOMContentLoaded</code> and first checks that its element exists on the current page (for example <code>if (!form) { return; }</code>). Because of this check the same file can be loaded on every page without errors.</p>
+<table class="report-table"><caption>Blocks of js/main.js</caption><tr><th>Lines</th><th>Block</th><th>Page where it works</th></tr>
+<tr><td>2&ndash;46</td><td>Light / dark theme</td><td>every page (button in the menu)</td></tr>
+<tr><td>49&ndash;68</td><td>Label of the range field</td><td><code>html/register.html</code></td></tr>
+<tr><td>71&ndash;90</td><td>Data on the thank-you page</td><td><code>html/thanks.html</code></td></tr>
+<tr><td>93&ndash;98</td><td>Print button</td><td><code>html/report-*.html</code></td></tr></table>
+
+<h2 class="exercise" id="ex1">Exercise 1: Light and dark theme saved in localStorage</h2>
+<h3>Objective</h3>
+<p>Learn to handle click events, to change attributes of the DOM elements from JavaScript and to keep data in the browser with <code>localStorage</code>.</p>
+<h3>Tasks</h3>
+<p>Add a button to the menu of every page that switches the site between a light and a dark theme. The choice must be saved, so the theme stays the same after a reload or on another page.</p>
+<h3>Process of work</h3>
+<ul>
+  <li>Added the button <code>&lt;button type="button" class="theme-toggle" data-theme-toggle&gt;</code> to the menu of every page. The custom attribute <code>data-theme-toggle</code> is used to find the buttons with <code>document.querySelectorAll('[data-theme-toggle]')</code>.</li>
+  <li>The whole block is written inside an <strong>IIFE</strong> <code>(function () { ... })();</code>, so its variables and helper functions do not become global. Only <code>window.toggleTheme</code> is made global on purpose.</li>
+  <li>The theme is stored as the attribute <code>data-theme</code> of the <code>&lt;html&gt;</code> element (<code>document.documentElement.setAttribute('data-theme', theme)</code>). The CSS file redefines its variables in <code>:root[data-theme="dark"]</code>, so all colors change at once.</li>
+  <li><code>toggleTheme()</code> chooses the opposite theme with the ternary operator, applies it and saves it with <code>localStorage.setItem('fitzone-theme', theme)</code>.</li>
+  <li>Line 38 reads the saved value with <code>localStorage.getItem()</code> when the script loads, before the page is drawn, so the page does not &ldquo;flash&rdquo; white when the dark theme is chosen.</li>
+  <li><code>updateButtons()</code> changes the text of the button (&ldquo;Dark mode&rdquo; / &ldquo;Light mode&rdquo;) and the attribute <code>aria-pressed</code> for screen readers.</li>
+  <li>Access to <code>localStorage</code> is inside <code>try / catch</code>, because the browser can block storage (for example in private mode); then the site still works, only the choice is not saved.</li>
+</ul>
+<h3>Source Code</h3>
+
+<p class="file-name">File "js/main.js (lines 2-46)" (45 lines)</p>
+<pre class="code">(function () {
+  var STORAGE_KEY = 'fitzone-theme';
+
+  function readSaved() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch (error) { return null; }
+  }
+
+  function save(theme) {
+    try { localStorage.setItem(STORAGE_KEY, theme); } catch (error) { /* storage can be blocked */ }
+  }
+
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function updateButtons() {
+    var dark = currentTheme() === 'dark';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(dark));
+      button.textContent = dark ? 'Light mode' : 'Dark mode';
+    });
+  }
+
+  function apply(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    updateButtons();
+  }
+
+  // Switches between the light and the dark theme and saves the choice.
+  window.toggleTheme = function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    apply(next);
+    save(next);
+  };
+
+
+  document.documentElement.setAttribute('data-theme', readSaved() === 'dark' ? 'dark' : 'light');
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+      button.addEventListener('click', window.toggleTheme);
+    });
+    updateButtons();
+  });
+})();</pre>
+<p class="file-name">File "index.html (line 20, the same button is on every page)" (1 line)</p>
+<pre class="code">&lt;li&gt;&lt;button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"&gt;Dark mode&lt;/button&gt;&lt;/li&gt;</pre>
+<h3>Program Execution Results</h3>
+<figure><a href="../images/screens/js-theme-light.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/js-theme-light.jpg" alt="Home page in the light theme, the button shows “Dark mode”"></a><figcaption>Figure 1 &ndash; Home page in the light theme, the button shows “Dark mode”</figcaption></figure>
+<figure><a href="../images/screens/js-theme-dark.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/js-theme-dark.jpg" alt="The same page after the click: dark theme, the button shows “Light mode”"></a><figcaption>Figure 2 &ndash; The same page after the click: dark theme, the button shows “Light mode”</figcaption></figure>
+<h3>Conclusion</h3>
+<p>The theme switch works on every page. The choice is kept in <code>localStorage</code> and is restored when another page is opened. One attribute on the <code>&lt;html&gt;</code> element is enough, because the colors are defined by CSS variables.</p>
+
+<h2 class="exercise" id="ex2">Exercise 2: Live label of the range field in the registration form</h2>
+<h3>Objective</h3>
+<p>Learn to react to the events of form fields (<code>input</code>, <code>reset</code>) and to change the text of an element.</p>
+<h3>Tasks</h3>
+<p>The registration form has a range field &ldquo;Days per week&rdquo; (from 1 to 7). Show the chosen value next to the field and update it while the user moves the slider. After the &ldquo;Clear&rdquo; button the label must show the default value again.</p>
+<h3>Process of work</h3>
+<ul>
+  <li>Found the form and the fields with <code>document.getElementById()</code>. If the form is not on the page (<code>if (!form) { return; }</code>), the block stops: this is a <em>guard clause</em>.</li>
+  <li>The function <code>showDays()</code> writes the value in the element <code>&lt;output id="daysLabel"&gt;</code> with <code>textContent</code>. The ternary operator chooses the singular &ldquo;day&rdquo; for 1 and the plural &ldquo;days&rdquo; for the other values.</li>
+  <li><code>range.addEventListener('input', showDays)</code> calls the function on every movement of the slider.</li>
+  <li>The <code>reset</code> event happens <em>before</em> the browser returns the fields to their default values, so the function is called with <code>setTimeout(showDays, 0)</code> &ndash; after the reset is finished.</li>
+  <li><code>showDays()</code> is also called once at the start, so the label is correct when the page opens.</li>
+</ul>
+<h3>Source Code</h3>
+
+<p class="file-name">File "js/main.js (lines 49-68)" (20 lines)</p>
+<pre class="code">document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('registerForm');
+  if (!form) { return; }
+
+  var range = document.getElementById('days');
+  var label = document.getElementById('daysLabel');
+
+  function showDays() {
+    label.textContent = range.value + (range.value === '1' ? ' day / week' : ' days / week');
+  }
+
+  range.addEventListener('input', showDays);
+
+
+  form.addEventListener('reset', function () {
+    setTimeout(showDays, 0);
+  });
+
+  showDays();
+});</pre>
+<p class="file-name">File "html/register.html (lines 75-76: the range field and its label)" (2 lines)</p>
+<pre class="code">    &lt;input type="range" id="days" name="days" min="1" max="7" value="3"&gt;
+    &lt;output id="daysLabel" for="days"&gt;3 days / week&lt;/output&gt;</pre>
+<h3>Program Execution Results</h3>
+<figure><a href="../images/screens/js-register-days.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/js-register-days.jpg" alt="The slider is moved to 5, the label shows “5 days / week”"></a><figcaption>Figure 3 &ndash; The slider is moved to 5, the label shows “5 days / week”</figcaption></figure>
+<h3>Conclusion</h3>
+<p>The label always shows the current value of the slider, also after the &ldquo;Clear&rdquo; button. The task showed the difference between the events <code>input</code> and <code>reset</code> and how <code>setTimeout(..., 0)</code> runs code after the browser finishes its own work.</p>
+
+<h2 class="exercise" id="ex3">Exercise 3: Thank-you page that reads the form data from the address</h2>
+<h3>Objective</h3>
+<p>Learn how a form sends data with the GET method, how to read the query string of the address with <code>URLSearchParams</code> and how to create new DOM elements.</p>
+<h3>Tasks</h3>
+<p>After the registration form is sent, the page <code>thanks.html</code> must greet the user by name and show the chosen sport and the e-mail.</p>
+<h3>Process of work</h3>
+<ul>
+  <li>The form has the attributes <code>action="thanks.html"</code> and <code>method="get"</code>. When it is sent, the browser opens <code>thanks.html</code> and adds every field to the address as a <em>query string</em>: <code>?fullName=Badr+El+Amrani&amp;email=badr%40example.com&amp;sport=Football&amp;...</code>. The key of every pair is the <code>name</code> attribute of the field.</li>
+  <li>GET was chosen because the site is static and has no server that could receive a POST request; the data in the address can be read by JavaScript.</li>
+  <li><code>new URLSearchParams(window.location.search)</code> splits the query string into pairs and decodes it (<code>+</code> becomes a space, <code>%40</code> becomes <code>@</code>). <code>URLSearchParams</code> is a built-in Web API of the browser.</li>
+  <li><code>params.get('fullName')</code> returns the name (or <code>null</code> if it is missing); the name replaces the word &ldquo;friend&rdquo; in <code>&lt;span id="memberName"&gt;</code>.</li>
+  <li>An array of pairs <code>[['Sport', ...], ['E-mail', ...]]</code> is processed with <code>forEach</code>: for every value a new <code>&lt;li&gt;</code> is made with <code>document.createElement('li')</code> and added with <code>appendChild()</code>.</li>
+  <li>All values are written with <code>textContent</code>, not with <code>innerHTML</code>, so text typed by the user is never run as HTML (protection against XSS).</li>
+  <li>The list has the attribute <code>hidden</code> and is shown only if it has at least one item.</li>
+</ul>
+<h3>Source Code</h3>
+
+<p class="file-name">File "js/main.js (lines 71-90)" (20 lines)</p>
+<pre class="code">document.addEventListener('DOMContentLoaded', function () {
+  var summary = document.getElementById('summary');
+  if (!summary) { return; }
+
+  var params = new URLSearchParams(window.location.search);
+  var name = params.get('fullName');
+
+  if (name) {
+    document.getElementById('memberName').textContent = name;
+  }
+
+  [['Sport', params.get('sport')], ['E-mail', params.get('email')]].forEach(function (row) {
+    if (!row[1]) { return; }
+    var item = document.createElement('li');
+    item.textContent = row[0] + ': ' + row[1];
+    summary.appendChild(item);
+  });
+
+  summary.hidden = summary.children.length === 0;
+});</pre>
+<p class="file-name">File "html/thanks.html (lines 29 and 31)" (2 lines)</p>
+<pre class="code">&lt;h1&gt;Thank you, &lt;span id="memberName"&gt;friend&lt;/span&gt;!&lt;/h1&gt;
+&lt;ul id="summary" hidden&gt;&lt;/ul&gt;</pre>
+<p class="file-name">File "html/register.html (line 31: the form sends the data with GET)" (1 line)</p>
+<pre class="code">&lt;form id="registerForm" action="thanks.html" method="get"&gt;</pre>
+<h3>Program Execution Results</h3>
+<p>The address of the page after sending the form: <code>thanks.html?fullName=Badr+El+Amrani&amp;email=badr%40example.com&amp;phone=&amp;birthDate=&amp;sport=Football&amp;level=Beginner&amp;days=5&amp;message=&amp;agree=yes</code></p>
+<figure><a href="../images/screens/js-thanks.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/js-thanks.jpg" alt="The thank-you page shows the name, the sport and the e-mail from the address"></a><figcaption>Figure 4 &ndash; The thank-you page shows the name, the sport and the e-mail from the address</figcaption></figure>
+<h3>Conclusion</h3>
+<p>Two pages exchange data without a server: the form puts the data into the address and JavaScript reads it on the next page. The task showed the GET method, the query string, <code>URLSearchParams</code> and the creation of elements with <code>createElement</code> and <code>appendChild</code>.</p>
+
+<h2 class="exercise" id="ex4">Exercise 4: Print button of the report pages</h2>
+<h3>Objective</h3>
+<p>Learn to call methods of the <code>window</code> object from an event handler.</p>
+<h3>Tasks</h3>
+<p>Add a button to the toolbar of the report pages that opens the print dialog, so the report can be printed or saved as PDF.</p>
+<h3>Process of work</h3>
+<ul>
+  <li>Added the button <code>&lt;button type="button" id="printBtn"&gt;</code> to the toolbar of every report.</li>
+  <li>The script finds the button and, only if it exists, adds a <code>click</code> handler that calls <code>window.print()</code>.</li>
+  <li>The toolbar is hidden on paper by the print styles of <code>html/report.css</code>, so only the report itself is printed.</li>
+</ul>
+<h3>Source Code</h3>
+
+<p class="file-name">File "js/main.js (lines 93-98)" (6 lines)</p>
+<pre class="code">document.addEventListener('DOMContentLoaded', function () {
+  var button = document.getElementById('printBtn');
+  if (button) {
+    button.addEventListener('click', function () { window.print(); });
+  }
+});</pre>
+<p class="file-name">File "html/report-css.html (line 14)" (1 line)</p>
+<pre class="code">&lt;button type="button" id="printBtn"&gt;Print / Save as PDF&lt;/button&gt;</pre>
+<h3>Program Execution Results</h3>
+<figure><a href="../images/screens/js-print-button.jpg" target="_blank" title="Open the picture in full size"><img src="../images/screens/js-print-button.jpg" alt="Toolbar of a report with the button “Print / Save as PDF”"></a><figcaption>Figure 5 &ndash; Toolbar of a report with the button “Print / Save as PDF”</figcaption></figure>
+<h3>Conclusion</h3>
+<p>The button opens the standard print dialog of the browser, where the report can be printed or saved as a PDF file.</p>
+
+<h2 class="exercise" id="used">Summary: JavaScript features used</h2>
+<table class="report-table"><caption>JavaScript features used in js/main.js</caption><tr><th>Feature</th><th>Example from the code</th></tr>
+<tr><td>External script file</td><td><code>&lt;script src="../js/main.js"&gt;</code></td></tr>
+<tr><td>IIFE (own scope)</td><td><code>(function () { ... })();</code></td></tr>
+<tr><td>var, functions, return</td><td><code>function currentTheme() { return ... }</code></td></tr>
+<tr><td>Ternary operator</td><td><code>dark ? 'Light mode' : 'Dark mode'</code></td></tr>
+<tr><td>Strict comparison</td><td><code>range.value === '1'</code></td></tr>
+<tr><td>Event DOMContentLoaded</td><td><code>document.addEventListener('DOMContentLoaded', ...)</code></td></tr>
+<tr><td>Events click, input, reset</td><td><code>range.addEventListener('input', showDays)</code></td></tr>
+<tr><td>getElementById / querySelectorAll</td><td><code>document.querySelectorAll('[data-theme-toggle]')</code></td></tr>
+<tr><td>forEach</td><td><code>buttons.forEach(function (button) { ... })</code></td></tr>
+<tr><td>getAttribute / setAttribute</td><td><code>document.documentElement.setAttribute('data-theme', theme)</code></td></tr>
+<tr><td>textContent</td><td><code>label.textContent = range.value + ...</code></td></tr>
+<tr><td>createElement / appendChild</td><td><code>summary.appendChild(item)</code></td></tr>
+<tr><td>hidden property</td><td><code>summary.hidden = summary.children.length === 0</code></td></tr>
+<tr><td>localStorage</td><td><code>localStorage.setItem(STORAGE_KEY, theme)</code></td></tr>
+<tr><td>try / catch</td><td><code>try { ... } catch (error) { return null; }</code></td></tr>
+<tr><td>setTimeout</td><td><code>setTimeout(showDays, 0)</code></td></tr>
+<tr><td>URLSearchParams</td><td><code>new URLSearchParams(window.location.search)</code></td></tr>
+<tr><td>window.print</td><td><code>window.print()</code></td></tr>
+<tr><td>Guard clause</td><td><code>if (!form) { return; }</code></td></tr></table>
+<h2 class="exercise" id="refs">References</h2>
+<ul>
+  <li><a href="https://learn.javascript.ru" target="_blank">https://learn.javascript.ru</a> &ndash; The Modern JavaScript Tutorial</li>
+  <li><a href="https://developer.mozilla.org/" target="_blank">https://developer.mozilla.org/</a> &ndash; MDN Web Docs (DOM, events, localStorage, URLSearchParams)</li>
+</ul>
+
+  </main>
+  <script src="../js/main.js"></script>
+</body>
+</html>
